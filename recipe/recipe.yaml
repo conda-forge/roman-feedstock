@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: roman
-  version: "5.2"
+  version: "5.3.post0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/roman-${{ version }}.tar.gz
-  sha256: 275fe9f46290f7d0ffaea1c33251b92b8e463ace23660508ceef522e7587cb6f
+  sha256: dee80f311641602b3562f0693f15a577ea387a24c724605025a9aba0bc1dc6f7
 
 build:
   number: 0
@@ -34,7 +34,9 @@ tests:
       imports:
         - roman
       pip_check: true
-      python_version: ${{ python_min }}.*
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
   - requirements:
       run:
         - python ${{ python_min }}.*
